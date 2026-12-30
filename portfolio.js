@@ -3,6 +3,7 @@ const get = (id) => document.getElementById(id);
 
 initTheme();
 initNavigation();
+initPreviews();
 initContact();
 initCartDemo();
 initPollDemo();
@@ -41,6 +42,24 @@ function initTheme() {
 }
 
 function initNavigation() {
+  const links = [...get('links').querySelectorAll('a')];
+  const sections = links.map((link) => document.querySelector(link.hash));
+  let current = -1;
+  function highlightSection() {
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const index = atEnd
+      ? links.length - 1
+      : sections.findLastIndex((section) => section.getBoundingClientRect().top <= 130);
+    if (current === index) return;
+    links[current]?.removeAttribute('aria-current');
+    links[index]?.setAttribute('aria-current', 'location');
+    current = index;
+  }
+  window.addEventListener('scroll', highlightSection, { passive: true });
+  window.addEventListener('resize', highlightSection);
+  document.addEventListener('toggle', highlightSection, true);
+  highlightSection();
+
   function menu(open) {
     get('links').classList.toggle('open', open);
     get('menu').setAttribute('aria-expanded', String(open));
@@ -268,4 +287,39 @@ function initRepositories() {
     );
     observer.observe(section);
   } else loadLanguages(get('portfolio-code'));
+}
+
+function initPreviews() {
+  const viewer = get('viewer');
+  if (!viewer?.showModal) return;
+  const controls = viewer.querySelectorAll('[data-screen]');
+  const image = get('large-preview');
+  let screens;
+  function showScreen(index) {
+    image.src = screens[index].src;
+    image.alt = screens[index].alt;
+    controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+  }
+  controls.forEach((button, i) => button.addEventListener('click', () => showScreen(i)));
+  get('close-preview').addEventListener('click', () => viewer.close());
+  document.querySelectorAll('.preview').forEach((preview) => {
+    const title = preview.closest('article').querySelector('h3').textContent.trim();
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'open-preview';
+    trigger.textContent = 'View screenshots';
+    trigger.setAttribute('aria-label', 'View screenshots of ' + title);
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.addEventListener('click', () => {
+      screens = preview.querySelectorAll('img');
+      get('preview-title').textContent = title;
+      showScreen(matchMedia('(max-width: 600px)').matches ? 1 : 0);
+      viewer.showModal();
+    });
+    preview.after(trigger);
+    const group = document.createElement('div');
+    group.className = 'project-images';
+    preview.before(group);
+    group.append(preview, trigger);
+  });
 }

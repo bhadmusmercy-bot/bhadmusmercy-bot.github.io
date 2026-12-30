@@ -780,3 +780,145 @@ small {
     transform: none;
   }
 }
+
+/* Navigation and signature */
+#links a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+#links {
+  max-height: calc(100dvh - 86px);
+  overflow-y: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ink svg {
+    animation: sign 350ms ease-out;
+  }
+  @keyframes sign {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+/* Screenshot viewer */
+.project-images {
+  min-width: 0;
+  align-self: center;
+}
+.open-preview {
+  display: block;
+  margin: var(--m) auto 0;
+}
+.open-preview,
+.views button,
+#close-preview {
+  padding: var(--s) var(--m);
+  font-size: var(--small);
+  font-weight: 700;
+}
+#viewer {
+  width: min(94%, 1000px);
+  max-height: 94dvh;
+  padding: var(--m);
+  background: var(--surface);
+  color: var(--text);
+  border: 0;
+  border-radius: var(--round);
+}
+#viewer::backdrop {
+  background: rgb(7 15 31 / 76%);
+}
+body:has(#viewer[open]) {
+  overflow: hidden;
+}
+.viewer-head,
+.views {
+  display: flex;
+  align-items: center;
+  gap: var(--s);
+  justify-content: space-between;
+}
+.viewer-head h3 {
+  font-size: 1.375rem;
+}
+.views {
+  justify-content: center;
+  margin: var(--m) 0;
+}
+#large-preview {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 65dvh;
+  margin: auto;
+  border-radius: 8px;
+}
+/* Work history and delivery */
+#about h2 + p {
+  margin-top: var(--m);
+}
+.timeline details {
+  margin: 0 0 var(--m);
+}
+.timeline summary {
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+.timeline summary:hover {
+  text-decoration: underline;
+}
+.timeline summary span {
+  display: block;
+  margin: 4px 0 0 var(--l);
+  font-size: var(--small);
+  font-weight: 400;
+  color: var(--muted);
+}
+.timeline p {
+  margin-left: var(--l);
+}
+.process {
+  background: var(--surface);
+  padding: var(--gap) 0;
+  margin-bottom: var(--gap);
+}
+.process ol {
+  margin: 0;
+  padding-left: var(--l);
+}
+.process li {
+  display: list-item;
+  font-size: var(--body);
+  padding-left: var(--s);
+}
+.process li + li {
+  margin-top: var(--l);
+}
+.process li::marker {
+  font-weight: 700;
+  color: var(--muted);
+}
+.process p {
+  margin-top: 4px;
+}
+@media (max-width: 900px) {
+  .project-images {
+    order: 1;
+  }
+  .brand {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (min-width: 361px) and (max-width: 800px) {
+  .brand {
+    font-size: var(--small);
+    gap: var(--s);
+  }
+}

@@ -486,6 +486,14 @@ details[open] summary {
 .skills h3 {
   font-size: 1.375rem;
 }
+.skills ul {
+  margin: var(--m) 0 0;
+}
+
+/* Backend and database share one grid column. */
+.skills ul + h3 {
+  margin-top: var(--l);
+}
 ul {
   padding: 0;
   list-style: none;

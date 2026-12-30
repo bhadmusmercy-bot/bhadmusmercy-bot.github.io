@@ -930,3 +930,81 @@ body:has(#viewer[open]) {
     gap: var(--s);
   }
 }
+
+/* Navigation feedback and contact controls */
+#progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--accent);
+  pointer-events: none;
+}
+#links .mobile-home {
+  display: none;
+}
+#social {
+  flex-wrap: wrap;
+  gap: var(--m);
+}
+.phone-link {
+  font-variant-numeric: tabular-nums;
+}
+#copied {
+  min-height: 1.5em;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+#copy,
+#copy-phone {
+  margin-top: var(--s);
+}
+@media (max-width: 800px) {
+  #links.open {
+    gap: 4px;
+    padding: var(--s) var(--m) var(--m);
+    box-shadow: 0 8px 12px rgb(0 0 0 / 8%);
+  }
+  #links .mobile-home {
+    display: flex;
+  }
+  #links a {
+    width: 100%;
+    padding: 12px var(--m);
+    border-radius: 8px;
+    justify-content: space-between;
+  }
+  #links a[aria-current] {
+    background: var(--surface);
+  }
+  #menu[aria-expanded='true'] {
+    background: var(--text);
+    color: var(--surface);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  #links.open {
+    animation: enter 180ms ease-out;
+  }
+  section:target > h2,
+  section:target > .wrap > h2,
+  footer:target h2 {
+    animation: enter 280ms ease-out;
+  }
+  @keyframes enter {
+    from {
+      opacity: 0.6;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

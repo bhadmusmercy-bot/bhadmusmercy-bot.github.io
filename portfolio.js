@@ -1,6 +1,7 @@
 'use strict';
 const get = (id) => document.getElementById(id);
 
+const track = initAnalytics();
 initTheme();
 initNavigation();
 initPreviews();
@@ -43,9 +44,12 @@ function initTheme() {
 
 function initNavigation() {
   const links = [...get('links').querySelectorAll('a')];
+  const progress = get('progress');
   const sections = links.map((link) => document.querySelector(link.hash));
   let current = -1;
   function highlightSection() {
+    const range = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0})`;
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
     const index = atEnd
       ? links.length - 1
@@ -58,6 +62,7 @@ function initNavigation() {
   window.addEventListener('scroll', highlightSection, { passive: true });
   window.addEventListener('resize', highlightSection);
   document.addEventListener('toggle', highlightSection, true);
+  if (window.ResizeObserver) new ResizeObserver(highlightSection).observe(document.body);
   highlightSection();
 
   function menu(open) {
@@ -65,6 +70,17 @@ function initNavigation() {
     get('menu').setAttribute('aria-expanded', String(open));
     get('menu').textContent = open ? 'Close' : 'Menu';
   }
+  const compact = matchMedia('(max-width: 800px)');
+  compact.addEventListener('change', () => menu(false));
+  links.forEach((link) =>
+    link.addEventListener('click', () => {
+      if (!compact.matches) return;
+      menu(false);
+      const target = document.querySelector(link.hash);
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }),
+  );
   get('menu').onclick = () => {
     const open = !get('links').classList.contains('open');
     menu(open);
@@ -86,19 +102,25 @@ function initNavigation() {
 
 function initContact() {
   const address = 'bhadmusmercy@gmail.com';
-  get('copy').onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(address);
-      get('copied').value = 'Email address copied.';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(document.querySelector('.email'));
-      range.setEnd(document.querySelector('.email').firstChild, address.length);
-      getSelection().removeAllRanges();
-      getSelection().addRange(range);
-      get('copied').value = 'Use Copy on the selected email address.';
-    }
-  };
+  function bindCopy(id, value, label) {
+    get(id).addEventListener('click', async () => {
+      const status = get('copied');
+      try {
+        await navigator.clipboard.writeText(value);
+        status.value = label + ' copied.';
+      } catch {
+        status.value = 'Select and copy ' + value;
+        const range = document.createRange();
+        range.selectNodeContents(status);
+        range.setStart(status.firstChild, 'Select and copy '.length);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+    });
+  }
+  bindCopy('copy', address, 'Email address');
+  bindCopy('copy-phone', '+2347043014738', 'WhatsApp number');
   const fields = ['name', 'email', 'message'].map(get);
   function validate(field) {
     const errors = {
@@ -137,11 +159,13 @@ function initContact() {
     const body = message + '\n\n' + name + '\n' + email;
     if (event.submitter?.value === 'whatsapp') {
       get('feedback').textContent = 'Review and send your message in WhatsApp.';
+      track('whatsapp-draft');
       location.href = 'https://wa.me/2347043014738?text=' + encodeURIComponent(body);
       return;
     }
     if (endpoint) {
       if (send.disabled) return;
+      track('enquiry-attempt');
       const data = new FormData(form);
       const controls = [...form.elements];
       controls.forEach((control) => (control.disabled = true));
@@ -155,6 +179,7 @@ function initContact() {
           signal: AbortSignal.timeout(15000),
         });
         if (!result.ok || (await result.json()).ok === false) throw Error();
+        track('enquiry-accepted');
         form.reset();
         get('feedback').textContent = 'Thank you. Your enquiry was submitted.';
       } catch {
@@ -322,4 +347,43 @@ function initPreviews() {
     preview.before(group);
     group.append(preview, trigger);
   });
+}
+
+// Only fixed action names leave the page. Never include form fields or destination URLs.
+function initAnalytics() {
+  const code = document.querySelector('meta[name="goatcounter-code"]')?.content;
+  if (
+    !/^[a-z0-9][a-z0-9-]+$/.test(code || '') ||
+    location.hostname !== 'bhadmusmercy-bot.github.io' ||
+    navigator.globalPrivacyControl ||
+    navigator.doNotTrack === '1'
+  )
+    return () => {};
+  function count(action) {
+    const params = new URLSearchParams({
+      p: action,
+      e: action === '/' ? '0' : '1',
+      rnd: String(Math.random()),
+    });
+    fetch('https://' + code + '.goatcounter.com/count?' + params, {
+      mode: 'no-cors',
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      keepalive: true,
+    }).catch(() => {});
+  }
+  count('/');
+  document.addEventListener('click', (event) => {
+    const target = event.target.closest('a,button,summary');
+    if (!target) return;
+    const project = target.closest('[data-project]')?.dataset.project;
+    if (project) count('project-' + project);
+    else if (target.matches('a[download]')) count('cv-download-click');
+    else if (target.matches('a[href*="Bhadmus-Mercy-CV"]')) count('cv-preview');
+    else if (target.matches('a[href^="mailto:"]')) count('email-open');
+    else if (target.matches('a[href^="https://wa.me/"]')) count('whatsapp-open');
+    else if (target.id === 'copy-phone') count('phone-copy-click');
+    else if (target.id === 'copy') count('email-copy-click');
+  });
+  return count;
 }

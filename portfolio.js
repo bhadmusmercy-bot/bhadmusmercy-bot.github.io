@@ -92,6 +92,7 @@ fields.forEach(field => {
   };
 });
 const form = get('brief');
+form.noValidate = true;
 const endpoint = form.dataset.endpoint;
 const send = form.querySelector('button[type=submit]');
 if (endpoint) {
@@ -124,7 +125,7 @@ form.onsubmit = async event => {
       const result = await fetch(endpoint, {
         method:'POST', body:data, headers:{Accept:'application/json'}, signal:AbortSignal.timeout(15000)
       });
-      if (!result.ok || !(await result.json()).ok) throw Error();
+      if (!result.ok || (await result.json()).ok === false) throw Error();
       form.reset();
       get('feedback').textContent = 'Thank you. Your enquiry was submitted.';
     } catch {
@@ -172,3 +173,4 @@ if ('IntersectionObserver' in window) {
   }, {rootMargin:'600px'});
   observer.observe(get('repos'));
 } else showProjects();
+

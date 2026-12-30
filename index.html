@@ -1,112 +1,503 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bhadmus Mercy | Full-stack developer</title>
-<meta name="description" content="Explore Bhadmus Mercy’s web and mobile projects, from an online store to a campus community app.">
-<meta name="theme-color" content="#eff5ff">
-<link rel="canonical" href="https://bhadmusmercy-bot.github.io/">
-<meta property="og:url" content="https://bhadmusmercy-bot.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Bhadmus Mercy | Full-stack developer">
-<meta property="og:description" content="Explore my React storefront, campus app and community website, or get in touch about your next project.">
-<meta property="og:image" content="https://bhadmusmercy-bot.github.io/assets/share.png">
-<meta property="og:image:alt" content="Bhadmus Mercy, full-stack developer">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://bhadmusmercy-bot.github.io/","mainEntity":{"@type":"Person","name":"Bhadmus Mercy","jobTitle":"Full-stack developer","image":"https://bhadmusmercy-bot.github.io/assets/mercy-1080.webp","sameAs":["https://github.com/bhadmusmercy-bot"]}}</script>
-<link rel="icon" href="assets/mark.svg">
-<link rel="preload" href="assets/bitter-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="portfolio.js" defer></script>
-</head>
-<body id="home">
-<header><nav class="wrap" aria-label="Main">
-<a href="#home" class="brand" aria-label="Bhadmus Mercy home"><img src="assets/mark.svg" width="44" height="44" alt="">Bhadmus Mercy</a>
-<div id="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact ↘</a></div>
-<button id="theme" aria-label="Use dark theme">☾</button>
-<button id="menu" aria-controls="links" aria-expanded="false">Menu</button></nav></header>
-<main>
-<section class="hero wrap">
-<div>
-<h1>Bhadmus<br><span class="ink">Mercy<svg viewBox="0 0 350 25" aria-hidden="true"><path d="M4 20Q132 -3 342 9Q305 10 275 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
-<p><strong>Full-stack developer.</strong> I build websites and mobile apps for businesses and communities, from online stores to student networks.</p>
-<div class="actions"><a class="cta" href="#work">View my work ↓</a><a href="assets/Bhadmus-Mercy-CV.pdf" download>Download CV ↓</a></div>
-<a class="availability" href="#contact">Open to project enquiries</a>
-</div>
-<figure><img src="assets/mercy-1080.webp" srcset="assets/mercy-600.webp 600w, assets/mercy-1080.webp 1080w" sizes="(max-width: 800px) min(100vw, 440px), 485px" width="1080" height="1440" alt="Bhadmus Mercy in a white shirt and tie outdoors" fetchpriority="high"></figure>
-</section>
-<section id="work"><div class="wrap">
-<h2>Selected work</h2>
-<article>
-<div class="preview"><img src="assets/ilesa0.jpg" width="1280" height="850" loading="lazy" alt="Ilesa Tech Store apparel homepage"><img class="phone" src="assets/mobile0.jpg" loading="lazy" width="390" height="844" alt="Mobile view of the store homepage"></div>
-<div><h3>Ilesa Tech Store</h3>
-<p>I built a storefront for the Ilesa tech community’s clothing line. Shoppers can explore hoodies and T-shirts, save favourites to a wishlist or add an item straight to the cart.</p>
-<details><summary>How I designed the shopping flow</summary><p>On smaller screens I kept the cart count in the header so shoppers can check their basket without leaving the catalogue. I also added a choice of light and dark themes.</p><p>I separated the product cards from the cart controls so the same shopping actions work across the catalogue.</p><a class="live" href="https://github.com/bhadmusmercy-bot/ilesa-tech-store">View source on GitHub ↗</a></details>
-<p class="note">Built with React, JavaScript and Vite.</p>
-<a class="live" href="https://ilesa-tech-store.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Ilesa Tech Store ↗</a>
-<details><summary>Try the cart with sample pricing</summary>
-<div class="stage">
-<div class="demo">
-<strong>Ilesa Tech Store</strong>
-<div class="product">
-<svg viewBox="0 0 160 140" aria-hidden="true"><path d="M55 8Q80 35 105 8L152 32 136 64 115 55V132H45V55L24 64 8 32Z" fill="currentColor"/><path d="M72 49L59 60 72 71M88 49L101 60 88 71" fill="none" stroke="var(--surface)" stroke-width="4"/></svg>
-<div>Sample tee<br><b>₦45,000</b></div></div>
-<div class="row"><button id="less" aria-label="Remove one shirt" disabled>−</button><output id="qty" aria-label="Quantity">0</output><button id="more" aria-label="Add one shirt">+</button><b id="total" aria-live="polite">Cart ₦0</b></div>
-</div></div>
-</details></div></article><article>
-<div class="stage poll"><div class="demo">
-<strong>What should we study next?</strong>
-<p>Campus poll</p>
-<button data-votes="12">Web development</button>
-<button data-votes="8">Product design</button>
-<button data-votes="5">Data analysis</button>
-<output id="result">25 sample votes</output>
-</div></div>
-<div><h3>Econnect</h3>
-<p>I built mobile screens for a campus network using React Native, Expo and TypeScript. Students can draft posts, create polls and organise questions by topic.</p>
-<details><summary>How I organised the app</summary><p>The poll editor groups questions into academic, social and opportunity topics. I used Expo Router to separate onboarding, account recovery and the main campus screens.</p><p>I used a scrollable form and keyboard-aware layout so students can edit poll choices on smaller screens.</p></details>
-<p class="note">Choose a topic in the demo to see the results. You can switch your vote at any time.</p></div>
-</article>
-<article class="community">
-<div class="preview"><img src="assets/ilesa1.jpg" width="1280" height="850" loading="lazy" alt="Current Ilesa Tech Community homepage"><img class="phone" src="assets/mobile1.jpg" loading="lazy" width="390" height="844" alt="Mobile view of the community homepage"></div>
-<div><h3>Ilesa Tech Community</h3>
-<p>Someone new to tech in Ilesa might want to attend one event before joining. I built a Next.js landing page that gives both choices a clear place in the navigation.</p>
-<details><summary>How I structured the page</summary><p>I grouped the community’s mission, upcoming events and membership information on one page so visitors could jump straight to the part they needed.</p><p>Separate links for events and membership let people explore the programme before committing to a group.</p></details>
-<p class="note">My build used Next.js, TypeScript and Tailwind CSS. The live community site has since changed.</p>
-<a class="live" href="https://www.ilesa.tech/" target="_blank" rel="noopener noreferrer">Visit the community site ↗</a></div></article>
-</div></section>
-<section class="wrap split" id="repositories"><div><h2>Code on GitHub</h2><a class="live" href="https://github.com/bhadmusmercy-bot?tab=repositories">Browse all repositories ↗</a></div>
-<ul id="repos"><li><a href="https://github.com/bhadmusmercy-bot/ilesa-tech-store">Ilesa Tech Store ↗</a></li><li><a href="https://github.com/bhadmusmercy-bot/Bhadmus-Mercy">Bhadmus-Mercy ↗</a></li></ul></section>
-<section id="services" class="wrap split"><h2>How I can help</h2><div>
-<details open><summary>Websites and redesigns</summary><p>I turn your content into a responsive site with clear navigation, readable pages and a direct route to booking or enquiries.</p></details>
-<details><summary>Online stores</summary><p>I build product catalogues, wishlists and cart interactions that keep customers oriented as they shop on a phone.</p></details>
-<details><summary>Mobile apps</summary><p>I create React Native prototypes for testing sign-up, feeds and other key tasks before a wider rollout.</p></details>
-<details><summary>API integration</summary><p>I connect interfaces to existing APIs and design the loading, empty and error states that people encounter when a request takes time or fails.</p></details>
-</div></section>
-<section class="tools"><div class="wrap"><h2>Tools I use</h2><div class="skills">
-<div><h3>Web</h3><ul><li><img width="22" height="22" alt="" src="assets/html5.svg">HTML</li><li><img width="22" height="22" alt="" src="assets/css.svg">CSS</li><li><img width="22" height="22" alt="" src="assets/javascript.svg">JavaScript</li><li><img width="22" height="22" alt="" src="assets/typescript.svg">TypeScript</li><li><img width="22" height="22" alt="" src="assets/react.svg">React</li><li><img width="22" height="22" alt="" src="assets/nextdotjs.svg">Next.js</li><li><img width="22" height="22" alt="" src="assets/tailwindcss.svg">Tailwind CSS</li></ul></div>
-<div><h3>Mobile</h3><ul><li><img width="22" height="22" alt="" src="assets/react.svg">React Native</li><li><img width="22" height="22" alt="" src="assets/expo.svg">Expo</li></ul></div>
-<div><h3>Backend study</h3><ul><li><img width="22" height="22" alt="" src="assets/python.svg">Python</li><li><img width="22" height="22" alt="" src="assets/django.svg">Django</li></ul><h3>Database study</h3><ul><li><img width="22" height="22" alt="" src="assets/mongodb.svg">MongoDB Atlas</li><li><img width="22" height="22" alt="" src="assets/sql.svg">SQL</li></ul></div>
-<div><h3>Workflow</h3><ul><li><img width="22" height="22" alt="" src="assets/git.svg">Git</li><li><img width="22" height="22" alt="" src="assets/github.svg">GitHub</li><li><img width="22" height="22" alt="" src="assets/vercel.svg">Vercel</li></ul></div>
-</div></div></section>
-<section class="wrap" id="about"><h2>Working with me</h2><div><p>My work has grown from HTML and CSS pages to a React store for the Ilesa tech community and mobile screens for Econnect. I’m interested in the small decisions that make a product easier to use. Can a returning shopper find something they saved? Can a student post a poll without losing their place?</p>
-<p>If you’re planning a launch, I can help you map out those steps, turn them into a responsive website or mobile prototype and test the main interactions before you share it.</p>
-<p>I use React and TypeScript for the web and React Native for mobile. I’m also studying backend development with Python and Django, and learning how to work with MongoDB Atlas and SQL.</p><a class="live" href="https://github.com/bhadmusmercy-bot#js-contribution-activity">See my GitHub activity ↗</a></div></section>
-<figure class="quote wrap"><blockquote>“His attention to detail and creativity shine through in every website he builds.”</blockquote><figcaption>Adeoye Eniola Jamin, UI/UX Designer</figcaption></figure></main>
-<footer id="contact"><div class="wrap split"><div><h2>What are you building?</h2><p>Tell me who it’s for and when you’d like to launch.</p>
-<a class="email" href="mailto:bhadmusmercy@gmail.com">bhadmusmercy@gmail.com ↗</a>
-<button id="copy">Copy email</button><output id="copied"></output>
-<div id="social"><a href="https://github.com/bhadmusmercy-bot">GitHub ↗</a><a href="https://wa.me/2347043014738">WhatsApp ↗</a></div></div>
-<form id="brief" method="post" action="https://formspree.io/f/mpprnwlb" data-endpoint="https://formspree.io/f/mpprnwlb">
-<label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="70" aria-describedby="nameError"><small id="nameError"></small>
-<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="150" aria-describedby="emailError"><small id="emailError"></small>
-<label for="message">Project details</label><textarea id="message" name="message" required maxlength="900" rows="4" aria-describedby="messageError"></textarea><small id="messageError"></small>
-<button type="submit">Send enquiry</button><button type="submit" value="whatsapp">Open WhatsApp draft ↗</button><p role="status" id="feedback">Email enquiries are processed by Formspree.</p>
-</form></div></footer>
-</body></html>
-
-
-
-
-
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bhadmus Mercy | Full-stack developer</title>
+    <meta
+      name="description"
+      content="Explore Bhadmus Mercy’s web and mobile projects, from an online store to a campus community app."
+    />
+    <meta name="theme-color" content="#eff5ff" />
+    <link rel="canonical" href="https://bhadmusmercy-bot.github.io/" />
+    <meta property="og:url" content="https://bhadmusmercy-bot.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bhadmus Mercy | Full-stack developer" />
+    <meta
+      property="og:description"
+      content="Explore my React storefront, campus app and community website, or get in touch about your next project."
+    />
+    <meta property="og:image" content="https://bhadmusmercy-bot.github.io/assets/share.png" />
+    <meta property="og:image:alt" content="Bhadmus Mercy, full-stack developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://bhadmusmercy-bot.github.io/",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Bhadmus Mercy",
+          "jobTitle": "Full-stack developer",
+          "image": "https://bhadmusmercy-bot.github.io/assets/mercy-1080.webp",
+          "sameAs": ["https://github.com/bhadmusmercy-bot"]
+        }
+      }
+    </script>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/bitter-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="portfolio.js?v=2" defer></script>
+  </head>
+  <body id="home">
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a href="#home" class="brand" aria-label="Bhadmus Mercy home">
+          <img src="assets/mark.svg" width="44" height="44" alt="" />
+          Bhadmus Mercy
+        </a>
+        <div id="links">
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact ↘</a>
+        </div>
+        <button type="button" id="theme" aria-label="Use dark theme">☾</button>
+        <button id="menu" aria-controls="links" aria-expanded="false">Menu</button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div>
+          <h1>
+            Bhadmus
+            <br />
+            <span class="ink">
+              Mercy
+              <svg viewBox="0 0 350 25" aria-hidden="true">
+                <path
+                  d="M4 20Q132 -3 342 9Q305 10 275 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+          </h1>
+          <p>
+            <strong>Full-stack developer.</strong>
+            I build websites and mobile apps for businesses and communities, from online stores to
+            student networks.
+          </p>
+          <div class="actions">
+            <a class="cta" href="#work">View my work ↓</a>
+            <a href="assets/Bhadmus-Mercy-CV.pdf" download>Download CV ↓</a>
+          </div>
+          <a class="availability" href="#contact">Open to project enquiries</a>
+        </div>
+        <figure>
+          <img
+            src="assets/mercy-1080.webp"
+            srcset="assets/mercy-600.webp 600w, assets/mercy-1080.webp 1080w"
+            sizes="(max-width: 800px) min(100vw, 440px), 485px"
+            width="1080"
+            height="1440"
+            alt="Bhadmus Mercy in a white shirt and tie outdoors"
+            fetchpriority="high"
+          />
+        </figure>
+      </section>
+      <section id="work">
+        <div class="wrap">
+          <h2>Selected work</h2>
+          <article>
+            <div class="preview">
+              <img
+                src="assets/ilesa0.jpg"
+                width="1280"
+                height="850"
+                loading="lazy"
+                alt="Ilesa Tech Store apparel homepage"
+              />
+              <img
+                class="phone"
+                src="assets/mobile0.jpg"
+                loading="lazy"
+                width="390"
+                height="844"
+                alt="Mobile view of the store homepage"
+              />
+            </div>
+            <div>
+              <h3>Ilesa Tech Store</h3>
+              <p>
+                I built a storefront for the Ilesa tech community’s clothing line. Shoppers can
+                explore hoodies and T-shirts, save favourites to a wishlist or add an item straight
+                to the cart.
+              </p>
+              <details>
+                <summary>How I designed the shopping flow</summary>
+                <p>
+                  On smaller screens I kept the cart count in the header so shoppers can check their
+                  basket without leaving the catalogue. I also added a choice of light and dark
+                  themes.
+                </p>
+                <p>
+                  I separated the product cards from the cart controls so the same shopping actions
+                  work across the catalogue.
+                </p>
+                <a class="live" href="https://github.com/bhadmusmercy-bot/ilesa-tech-store">
+                  View source on GitHub ↗
+                </a>
+              </details>
+              <p class="note">Built with React, JavaScript and Vite.</p>
+              <a
+                class="live"
+                href="https://ilesa-tech-store.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit Ilesa Tech Store ↗
+              </a>
+              <details>
+                <summary>Try the cart with sample pricing</summary>
+                <div class="stage">
+                  <div class="demo">
+                    <strong>Ilesa Tech Store</strong>
+                    <div class="product">
+                      <svg viewBox="0 0 160 140" aria-hidden="true">
+                        <path
+                          d="M55 8Q80 35 105 8L152 32 136 64 115 55V132H45V55L24 64 8 32Z"
+                          fill="currentColor"
+                        />
+                        <path
+                          d="M72 49L59 60 72 71M88 49L101 60 88 71"
+                          fill="none"
+                          stroke="var(--surface)"
+                          stroke-width="4"
+                        />
+                      </svg>
+                      <div>
+                        Sample tee
+                        <br />
+                        <b>₦45,000</b>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <button id="less" aria-label="Remove one shirt" disabled>−</button>
+                      <output id="qty" aria-label="Quantity">0</output>
+                      <button id="more" aria-label="Add one shirt">+</button>
+                      <b id="total" aria-live="polite">Cart ₦0</b>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+          <article>
+            <div class="stage poll">
+              <div class="demo">
+                <strong>What should we study next?</strong>
+                <p>Campus poll</p>
+                <button data-votes="12">Web development</button>
+                <button data-votes="8">Product design</button>
+                <button data-votes="5">Data analysis</button>
+                <output id="result">25 sample votes</output>
+              </div>
+            </div>
+            <div>
+              <h3>Econnect</h3>
+              <p>
+                I built mobile screens for a campus network using React Native, Expo and TypeScript.
+                Students can draft posts, create polls and organise questions by topic.
+              </p>
+              <details>
+                <summary>How I organised the app</summary>
+                <p>
+                  The poll editor groups questions into academic, social and opportunity topics. I
+                  used Expo Router to separate onboarding, account recovery and the main campus
+                  screens.
+                </p>
+                <p>
+                  I used a scrollable form and keyboard-aware layout so students can edit poll
+                  choices on smaller screens.
+                </p>
+              </details>
+              <p class="note">
+                Choose a topic in the demo to see the results. You can switch your vote at any time.
+              </p>
+            </div>
+          </article>
+          <article class="community">
+            <div class="preview">
+              <img
+                src="assets/ilesa1.jpg"
+                width="1280"
+                height="850"
+                loading="lazy"
+                alt="Current Ilesa Tech Community homepage"
+              />
+              <img
+                class="phone"
+                src="assets/mobile1.jpg"
+                loading="lazy"
+                width="390"
+                height="844"
+                alt="Mobile view of the community homepage"
+              />
+            </div>
+            <div>
+              <h3>Ilesa Tech Community</h3>
+              <p>
+                Someone new to tech in Ilesa might want to attend one event before joining. I built
+                a Next.js landing page that gives both choices a clear place in the navigation.
+              </p>
+              <details>
+                <summary>How I structured the page</summary>
+                <p>
+                  I grouped the community’s mission, upcoming events and membership information on
+                  one page so visitors could jump straight to the part they needed.
+                </p>
+                <p>
+                  Separate links for events and membership let people explore the programme before
+                  committing to a group.
+                </p>
+              </details>
+              <p class="note">
+                My build used Next.js, TypeScript and Tailwind CSS. The live community site has
+                since changed.
+              </p>
+              <a
+                class="live"
+                href="https://www.ilesa.tech/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit the community site ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="wrap split" id="repositories">
+        <div>
+          <h2>Code on GitHub</h2>
+          <a class="live" href="https://github.com/bhadmusmercy-bot?tab=repositories">
+            Browse all repositories ↗
+          </a>
+        </div>
+        <ul id="repos">
+          <li>
+            <a href="https://github.com/bhadmusmercy-bot/ilesa-tech-store">Ilesa Tech Store ↗</a>
+          </li>
+          <li><a href="https://github.com/bhadmusmercy-bot/Bhadmus-Mercy">Bhadmus-Mercy ↗</a></li>
+        </ul>
+      </section>
+      <section id="services" class="wrap split">
+        <h2>How I can help</h2>
+        <div>
+          <details open>
+            <summary>Websites and redesigns</summary>
+            <p>
+              I turn your content into a responsive site with clear navigation, readable pages and a
+              direct route to booking or enquiries.
+            </p>
+          </details>
+          <details>
+            <summary>Online stores</summary>
+            <p>
+              I build product catalogues, wishlists and cart interactions that keep customers
+              oriented as they shop on a phone.
+            </p>
+          </details>
+          <details>
+            <summary>Mobile apps</summary>
+            <p>
+              I create React Native prototypes for testing sign-up, feeds and other key tasks before
+              a wider rollout.
+            </p>
+          </details>
+          <details>
+            <summary>API integration</summary>
+            <p>
+              I connect interfaces to existing APIs and design the loading, empty and error states
+              that people encounter when a request takes time or fails.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="tools">
+        <div class="wrap">
+          <h2>Tools I use</h2>
+          <div class="skills">
+            <div>
+              <h3>Web</h3>
+              <ul>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/html5.svg" />
+                  HTML
+                </li>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/css.svg" />
+                  CSS
+                </li>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/javascript.svg" />
+                  JavaScript
+                </li>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/typescript.svg" />
+                  TypeScript
+                </li>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/react.svg" />
+                  React
+                </li>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/nextdotjs.svg" />
+                  Next.js
+                </li>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/tailwindcss.svg" />
+                  Tailwind CSS
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Mobile</h3>
+              <ul>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/react.svg" />
+                  React Native
+                </li>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/expo.svg" />
+                  Expo
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Backend study</h3>
+              <ul>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/python.svg" />
+                  Python
+                </li>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/django.svg" />
+                  Django
+                </li>
+              </ul>
+              <h3>Database study</h3>
+              <ul>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/mongodb.svg" />
+                  MongoDB Atlas
+                </li>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/sql.svg" />
+                  SQL
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Workflow</h3>
+              <ul>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/git.svg" />
+                  Git
+                </li>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/github.svg" />
+                  GitHub
+                </li>
+                <li>
+                  <img width="22" height="22" alt="" src="assets/vercel.svg" />
+                  Vercel
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="about">
+        <h2>Working with me</h2>
+        <div>
+          <p>
+            My work has grown from HTML and CSS pages to a React store for the Ilesa tech community
+            and mobile screens for Econnect. I’m interested in the small decisions that make a
+            product easier to use. Can a returning shopper find something they saved? Can a student
+            post a poll without losing their place?
+          </p>
+          <p>
+            If you’re planning a launch, I can help you map out those steps, turn them into a
+            responsive website or mobile prototype and test the main interactions before you share
+            it.
+          </p>
+          <p>
+            I use React and TypeScript for the web and React Native for mobile. I’m also studying
+            backend development with Python and Django, and learning how to work with MongoDB Atlas
+            and SQL.
+          </p>
+          <a class="live" href="https://github.com/bhadmusmercy-bot#js-contribution-activity">
+            See my GitHub activity ↗
+          </a>
+        </div>
+      </section>
+      <figure class="quote wrap">
+        <blockquote>
+          “His attention to detail and creativity shine through in every website he builds.”
+        </blockquote>
+        <figcaption>Adeoye Eniola Jamin, UI/UX Designer</figcaption>
+      </figure>
+    </main>
+    <footer id="contact">
+      <div class="wrap split">
+        <div>
+          <h2>What are you building?</h2>
+          <p>Tell me who it’s for and when you’d like to launch.</p>
+          <a class="email" href="mailto:bhadmusmercy@gmail.com">bhadmusmercy@gmail.com ↗</a>
+          <button id="copy">Copy email</button>
+          <output id="copied"></output>
+          <div id="social">
+            <a href="https://github.com/bhadmusmercy-bot">GitHub ↗</a>
+            <a href="https://wa.me/2347043014738">WhatsApp ↗</a>
+          </div>
+        </div>
+        <form
+          id="brief"
+          method="post"
+          action="https://formspree.io/f/mpprnwlb"
+          data-endpoint="https://formspree.io/f/mpprnwlb"
+        >
+          <label for="name">Your name</label>
+          <input
+            id="name"
+            name="name"
+            autocomplete="name"
+            required
+            maxlength="70"
+            aria-describedby="nameError"
+          />
+          <small id="nameError"></small>
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            required
+            maxlength="150"
+            aria-describedby="emailError"
+          />
+          <small id="emailError"></small>
+          <label for="message">Project details</label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            maxlength="900"
+            rows="4"
+            aria-describedby="messageError"
+          ></textarea>
+          <small id="messageError"></small>
+          <button type="submit">Send enquiry</button>
+          <button type="submit" value="whatsapp">Open WhatsApp draft ↗</button>
+          <p role="status" id="feedback">Email enquiries are processed by Formspree.</p>
+        </form>
+      </div>
+    </footer>
+  </body>
+</html>

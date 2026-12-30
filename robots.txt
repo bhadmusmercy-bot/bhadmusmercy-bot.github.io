@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bhadmusmercy-bot.github.io/sitemap.xml

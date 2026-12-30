@@ -574,26 +574,76 @@ small {
   display: block;
 }
 
-/* GitHub activity */
+/* Project source browser */
 #repositories {
   padding-top: var(--gap);
+  align-items: center;
 }
-#repos {
-  display: grid;
-  gap: var(--m);
-  margin: 0;
+#repositories h2 + p {
+  margin-top: var(--m);
+  max-width: 36ch;
 }
-#repos li {
-  display: block;
-  overflow-wrap: anywhere;
+[data-theme='dark'] #repositories img {
+  filter: invert(1);
 }
-#repos a {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.code-browser {
+  min-width: 0;
+  background: var(--surface);
+  border-radius: var(--round);
+  padding: clamp(16px, 3vw, 32px);
 }
-#repos span {
-  display: block;
+.project-picker:not([hidden]) {
+  display: flex;
+  gap: var(--s);
+  flex-wrap: wrap;
+}
+.project-picker button {
+  padding: var(--s) 12px;
+  font-size: var(--small);
+  font-weight: 700;
+}
+.code-browser h3 {
+  margin-top: var(--l);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+.languages {
+  margin-top: var(--l);
+  font-size: var(--small);
   color: var(--muted);
+}
+.language-bar {
+  display: flex;
+  height: 10px;
+  gap: 2px;
+}
+[data-language] {
+  --swatch: var(--muted);
+}
+[data-language='JavaScript'] {
+  --swatch: var(--text);
+}
+[data-language='CSS'] {
+  --swatch: var(--available);
+}
+[data-language='HTML'] {
+  --swatch: var(--accent);
+}
+.language-bar span,
+.languages li::before {
+  background: var(--swatch);
+}
+.languages li::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+}
+.languages ul {
+  margin: 12px 0 0;
+  gap: var(--s) var(--m);
+}
+.languages li {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
 }
 #brief button:disabled {
   opacity: 0.75;

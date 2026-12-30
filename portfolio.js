@@ -190,47 +190,82 @@ function initPollDemo() {
 }
 
 function initRepositories() {
-  // Keep the static links if GitHub is offline or rate-limited.
-  async function showProjects() {
-    const user = 'bhadmusmercy-bot';
-    const selected = ['ilesa-tech-store', 'bhadmusmercy-bot.github.io', 'Bhadmus-Mercy'];
-    try {
-      const response = await fetch('https://api.github.com/users/' + user + '/repos?per_page=100', {
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!response.ok) return;
-      const repos = await response.json();
-      const rows = selected
-        .map((name) => repos.find((repo) => repo.name === name && !repo.private))
-        .filter(Boolean)
-        .map((repo) => {
-          const item = document.createElement('li');
-          const link = document.createElement('a');
-          link.href = 'https://github.com/' + user + '/' + encodeURIComponent(repo.name);
-          link.textContent = repo.name + ' ↗';
-          const info = document.createElement('span');
-          const date = new Date(repo.pushed_at).toLocaleDateString('en-GB', {
-            dateStyle: 'medium',
-          });
-          info.textContent = (repo.language ? repo.language + ' / ' : '') + 'Last push ' + date;
-          item.append(link, info);
-          return item;
-        });
-      if (rows.length) get('repos').replaceChildren(...rows);
-    } catch {
-      /* Static links stay available. */
+  const section = get('repositories');
+  const picker = section.querySelector('.project-picker');
+  const buttons = picker.querySelectorAll('button');
+  const loaded = new Set();
+
+  // Use a snapshot of GitHub's source byte counts until fresh data arrives.
+  const snapshots = {
+    'ilesa-tech-store': { JavaScript: 96782, CSS: 1738, HTML: 540 },
+    'bhadmusmercy-bot.github.io': { HTML: 19524, CSS: 11495, JavaScript: 8334 },
+  };
+  function renderLanguages(panel, languages) {
+    const entries = Object.entries(languages);
+    const total = entries.reduce((sum, [, bytes]) => sum + bytes, 0);
+    if (!total) return;
+    const bar = document.createElement('div');
+    bar.className = 'language-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    const legend = document.createElement('ul');
+    legend.setAttribute('aria-label', 'Share of source code by language');
+    for (const [language, bytes] of entries) {
+      const segment = document.createElement('span');
+      segment.style.flexGrow = bytes;
+      segment.dataset.language = language;
+      bar.append(segment);
+      const label = document.createElement('li');
+      label.dataset.language = language;
+      label.textContent = language + ' ' + ((100 * bytes) / total).toFixed(1) + '%';
+      legend.append(label);
     }
+    panel.querySelector('.languages').replaceChildren(bar, legend);
+  }
+  for (const panel of section.querySelectorAll('[data-repo]')) {
+    renderLanguages(panel, snapshots[panel.dataset.repo]);
+  }
+
+  async function loadLanguages(panel) {
+    const repo = panel.dataset.repo;
+    if (loaded.has(repo)) return;
+    loaded.add(repo);
+    try {
+      const response = await fetch(
+        'https://api.github.com/repos/bhadmusmercy-bot/' + repo + '/languages',
+        { signal: AbortSignal.timeout(8000) },
+      );
+      if (!response.ok) return;
+      renderLanguages(panel, await response.json());
+    } catch {
+      // No network connection is required to browse the projects.
+    }
+  }
+
+  function selectProject(selected) {
+    for (const button of buttons) {
+      const active = selected === button;
+      button.setAttribute('aria-pressed', String(active));
+      get(button.getAttribute('aria-controls')).hidden = !active;
+    }
+  }
+
+  picker.hidden = false;
+  selectProject(buttons[0]);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      selectProject(button);
+      loadLanguages(get(button.getAttribute('aria-controls')));
+    });
   }
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
-          showProjects();
-        }
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        loadLanguages(section.querySelector('[data-repo]:not([hidden])'));
       },
-      { rootMargin: '600px' },
+      { rootMargin: '400px' },
     );
-    observer.observe(get('repos'));
-  } else showProjects();
+    observer.observe(section);
+  } else loadLanguages(get('portfolio-code'));
 }

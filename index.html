@@ -36,8 +36,8 @@
     </script>
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/bitter-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css" />
-    <script src="portfolio.js?v=2" defer></script>
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script src="portfolio.js?v=3" defer></script>
   </head>
   <body id="home">
     <header>
@@ -270,19 +270,50 @@
           </article>
         </div>
       </section>
-      <section class="wrap split" id="repositories">
+      <section class="wrap split" id="repositories" aria-labelledby="code-heading">
         <div>
-          <h2>Code on GitHub</h2>
+          <h2 id="code-heading">Inside the code</h2>
+          <p>Pick a project to see how I built a feature and explore the source on GitHub.</p>
           <a class="live" href="https://github.com/bhadmusmercy-bot?tab=repositories">
-            Browse all repositories ↗
+            <img src="assets/github.svg" width="22" height="22" alt="" />
+            Browse my GitHub ↗
           </a>
         </div>
-        <ul id="repos">
-          <li>
-            <a href="https://github.com/bhadmusmercy-bot/ilesa-tech-store">Ilesa Tech Store ↗</a>
-          </li>
-          <li><a href="https://github.com/bhadmusmercy-bot/Bhadmus-Mercy">Bhadmus-Mercy ↗</a></li>
-        </ul>
+        <div class="code-browser">
+          <div class="project-picker" role="group" aria-label="Choose a project" hidden>
+            <button type="button" aria-controls="portfolio-code" aria-pressed="true">
+              This portfolio
+            </button>
+            <button type="button" aria-controls="store-code" aria-pressed="false">
+              Ilesa Tech Store
+            </button>
+          </div>
+          <div id="portfolio-code" data-repo="bhadmusmercy-bot.github.io">
+            <h3>Remembering your theme</h3>
+            <p>
+              This portfolio starts with your device’s colour preference. Switch themes and your
+              browser remembers the choice for your next visit.
+            </p>
+            <div class="languages">HTML, CSS and JavaScript</div>
+            <a
+              class="live"
+              href="https://github.com/bhadmusmercy-bot/bhadmusmercy-bot.github.io/blob/main/portfolio.js"
+            >
+              Explore portfolio.js ↗
+            </a>
+          </div>
+          <div id="store-code" data-repo="ilesa-tech-store">
+            <h3>Keeping the cart in sync</h3>
+            <p>
+              In Ilesa Tech Store, adding a product updates the cart count in the header. React
+              passes the same cart information to the mobile and desktop menus.
+            </p>
+            <div class="languages">JavaScript, CSS and HTML</div>
+            <a class="live" href="https://github.com/bhadmusmercy-bot/ilesa-tech-store">
+              Explore the store code ↗
+            </a>
+          </div>
+        </div>
       </section>
       <section id="services" class="wrap split">
         <h2>How I can help</h2>
@@ -430,9 +461,6 @@
             backend development with Python and Django, and learning how to work with MongoDB Atlas
             and SQL.
           </p>
-          <a class="live" href="https://github.com/bhadmusmercy-bot#js-contribution-activity">
-            See my GitHub activity ↗
-          </a>
         </div>
       </section>
       <figure class="quote wrap">

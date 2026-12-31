@@ -1,6 +1,6 @@
-﻿# The Brizzle Spot
+# The Brizzle Spot
 
-[Live demo](https://bhadmusmercy-bot.github.io/brizzle/restaurant.html) · [Portfolio](https://bhadmusmercy-bot.github.io/#brizzle) · [Source](https://github.com/bhadmusmercy-bot/bhadmusmercy-bot.github.io/tree/main/brizzle)
+[Live demo](https://bhadmusmercy-bot.github.io/brizzle/) · [Portfolio](https://bhadmusmercy-bot.github.io/#brizzle) · [Source](https://github.com/bhadmusmercy-bot/bhadmusmercy-bot.github.io/tree/main/brizzle)
 
 A Nigerian restaurant ordering demo by Bhadmus Mercy, built with semantic HTML, responsive CSS and vanilla JavaScript. Checkout, tracking and reservations run entirely in the browser. Prices and reviews are examples. No messages, payments or bookings are sent.
 
@@ -18,7 +18,7 @@ A Nigerian restaurant ordering demo by Bhadmus Mercy, built with semantic HTML, 
 
 ## Run locally
 
-Open restaurant.html in a modern browser or use VS Code Live Server. Keep restaurant.css, restaurant.js and the web folder beside the HTML file. No packages, API keys or build step are required.
+Open index.html in a modern browser or use VS Code Live Server. Keep restaurant.css, restaurant.js and the web folder beside the HTML file. No packages, API keys or build step are required.
 
 ## Implementation
 

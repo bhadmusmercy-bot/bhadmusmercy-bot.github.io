@@ -1,0 +1,353 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore a Nigerian restaurant frontend demo by Bhadmus Mercy. Customise a meal and try simulated checkout and tracking."
+    />
+    <title>The Brizzle Spot · Nigerian Kitchen</title>
+    <link rel="stylesheet" href="restaurant.css" />
+    <script defer src="restaurant.js"></script>
+  </head>
+  <body id="home">
+    <a class="skip" href="#menu">Skip to menu</a>
+    <nav>
+      <a class="brand" href="#home"
+        ><svg
+          width="38"
+          height="38"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 23h32Q20 48 4 23ZM3 19h34M12 14q5-3 0-9m8 9q5-4 0-12m8 12q5-3 0-9"
+          />
+        </svg>
+        The Brizzle <em>Spot</em></a
+      >
+      <div id="links">
+        <a href="#menu">Menu</a><a href="#story">Our story</a
+        ><a href="#gallery">Gallery</a><a href="#reserve">Book a table</a
+        ><a href="#contact">About demo</a>
+      </div>
+      <button id="theme" aria-label="Dark mode">☾</button>
+      <button id="openCart">Bag <span id="count">0</span></button>
+      <button
+        id="toggle"
+        aria-expanded="false"
+        aria-controls="links"
+        aria-label="Navigation"
+      >
+        ☰
+      </button>
+    </nav>
+    <main>
+      <div class="demo">
+        Portfolio demo · No real orders, payments or bookings
+      </div>
+      <header>
+        <div class="intro">
+          <small>THE BRIZZLE SPOT &nbsp; / &nbsp; NIGERIAN KITCHEN</small>
+          <h1>Big flavour.<br /><em>Naija soul.</em></h1>
+          <p>
+            Smoky jollof, peppered chicken and golden plantain. Build your plate
+            just the way you like it.
+          </p>
+          <a class="action" href="#menu">Explore menu ↓</a>
+          <a href="#reserve">Book a table ↗</a>
+        </div>
+        <figure class="photo" id="hero">
+          <img
+            src="web/6.webp"
+            alt="Chicken drumstick on spiced rice"
+            fetchpriority="high"
+          />
+          <figcaption>
+            <small>HOUSE SPECIAL</small> Chicken jollof
+            <button id="special" aria-label="Add chicken jollof">+</button>
+          </figcaption>
+        </figure>
+      </header>
+      <div class="promo">
+        Sample offer &nbsp; · &nbsp; Get 10% off your whole bag with any main
+        and drink
+      </div>
+      <section id="menu">
+        <small>DEMO MENU &nbsp; / &nbsp; SAMPLE PRICES</small>
+        <div class="bar">
+          <h2>Our menu</h2>
+          <input
+            type="search"
+            id="search"
+            placeholder="Search dishes…"
+            aria-label="Search dishes"
+          />
+        </div>
+        <div id="filters"></div>
+        <div id="dishes"></div>
+      </section>
+      <section id="story" class="split">
+        <div>
+          <small>OUR STORY</small>
+          <h2>At our table</h2>
+          <p>
+            The best part of a pot of jollof is the smoky rice at the bottom.
+            That’s the flavour we chase at The Brizzle Spot.
+          </p>
+          <p>
+            Our menu brings together the dishes we love to share, from peppered
+            chicken with a little extra heat to cold zobo with a kick of ginger.
+          </p>
+        </div>
+        <div>
+          <small>FROM THE KITCHEN</small>
+          <h2>Chef’s specials</h2>
+          <div id="picks"></div>
+        </div>
+      </section>
+      <section id="gallery">
+        <small>FOOD GALLERY</small>
+        <h2>Up close</h2>
+        <div id="photos"></div>
+      </section>
+      <section id="reviews">
+        <small>SAMPLE REVIEWS</small>
+        <h2>Guest reviews</h2>
+        <div class="grid">
+          <blockquote>
+            ★★★★★
+            <p>
+              “The rice had that proper party jollof smokiness. I went back for
+              another plate.”
+            </p>
+            Tola
+          </blockquote>
+          <blockquote>
+            ★★★★★
+            <p>
+              “I ordered the plantain to share and ended up keeping it all.”
+            </p>
+            Ada
+          </blockquote>
+          <blockquote>
+            ★★★★☆
+            <p>
+              “The ginger in the zobo really comes through. Perfect with the
+              chicken.”
+            </p>
+            Femi
+          </blockquote>
+        </div>
+      </section>
+      <section id="reserve" class="split">
+        <div>
+          <small>RESERVATIONS</small>
+          <h2>Book a table</h2>
+          <p>
+            Try a sample reservation between 11 am and 9 pm WAT. Use a fictional
+            name.
+          </p>
+        </div>
+        <form id="booking">
+          <label
+            >Your name<input
+              required
+              name="guest"
+              autocomplete="off"
+              placeholder="Demo guest"
+              pattern=".*\S.*"
+              maxlength="60"
+          /></label>
+          <label
+            >Guests<input
+              required
+              name="guests"
+              type="number"
+              min="1"
+              max="20"
+              value="2"
+          /></label>
+          <label>Date<input required name="day" type="date" id="day" /></label>
+          <label
+            >Time (WAT)<input
+              required
+              name="time"
+              type="time"
+              min="11:00"
+              max="21:00"
+          /></label>
+          <button>Review request →</button>
+        </form>
+      </section>
+    </main>
+    <footer id="contact">
+      <div>
+        <h3>The Brizzle Spot</h3>
+        <p>
+          Contact · Sample details<br />Ilesa, Osun State, Nigeria<br />Daily,
+          11 am – 10 pm
+        </p>
+        <a href="#menu">Try the menu ↑</a>
+      </div>
+      <div>
+        <a href="#menu">Menu</a><a href="#reviews">Reviews</a
+        ><a href="#reserve">Reservations</a><a href="#home">Back to top ↑</a>
+      </div>
+      <div>
+        <strong>Frontend demo by Bhadmus Mercy</strong
+        ><a href="https://bhadmusmercy-bot.github.io/">Portfolio ↗</a
+        ><a
+          href="https://github.com/bhadmusmercy-bot/bhadmusmercy-bot.github.io/tree/main/brizzle"
+          >View source ↗</a
+        >
+      </div>
+      <details class="credits">
+        <summary>Photo credits</summary>
+        <p>
+          Menu and gallery photos from Wikimedia Commons. Photos are resized and
+          converted to WebP. Thumbnails are cropped for display. Each photo
+          retains its linked licence.
+        </p>
+        <ul>
+          <li>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Jollof_Rice_and_Chicken.jpg"
+              >Jollof Rice and Chicken</a
+            >
+            by Count Zugu ·
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+              >CC BY-SA 4.0</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Fried_rice_salad_and_seasoned_beef.jpg"
+              >Fried rice salad and seasoned beef</a
+            >
+            by Adimora chidinma ·
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+              >CC BY-SA 4.0</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Fried_plantain_(dodo).jpg"
+              >Fried plantain (dodo)</a
+            >
+            by Obasi Ogbeyialu Precious ·
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+              >CC BY-SA 4.0</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Peppered_local_chickens.jpg"
+              >Peppered local chickens</a
+            >
+            by Halima Waziri ·
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+              >CC BY-SA 4.0</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Chilled_Zobo_drink.jpg"
+              >Chilled Zobo drink</a
+            >
+            by Halima Waziri ·
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+              >CC BY-SA 4.0</a
+            >
+          </li>
+          <li>
+            <a href="https://commons.wikimedia.org/wiki/File:Limeade.jpg"
+              >Limeade</a
+            >
+            by Michael Fludkov ·
+            <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+          </li>
+        </ul>
+      </details>
+    </footer>
+    <dialog id="custom" aria-labelledby="dish">
+      <form id="options">
+        <h2 id="dish"></h2>
+        <label
+          >Portion<select id="portion">
+            <option value="0">Regular</option>
+            <option value="1">Large (+₦1,000)</option>
+          </select></label
+        >
+        <fieldset>
+          <legend>Extras</legend>
+          <label><input type="checkbox" value="2" />Plantain +₦1,200</label
+          ><label><input type="checkbox" value="3" />Chicken +₦2,500</label>
+        </fieldset>
+        <label
+          >Drink<select id="drink">
+            <option value="">No drink</option>
+            <option value="4">Zobo +₦1,000</option>
+            <option value="5">Limeade +₦1,500</option>
+          </select></label
+        >
+        <button id="addMeal"></button
+        ><button type="button" id="cancelMeal">Cancel</button>
+      </form>
+    </dialog>
+    <dialog id="progress" aria-labelledby="progressTitle">
+      <small>SIMULATION</small>
+      <h2 id="progressTitle"></h2>
+      <p id="status" role="status"></p>
+      <ol id="steps"></ol>
+      <button id="done">Done</button>
+    </dialog>
+    <dialog id="cart" aria-label="Your bag">
+      <div class="bar">
+        <h2>Your bag</h2>
+        <button id="closeCart" aria-label="Close bag">×</button>
+      </div>
+      <div id="items"></div>
+      <p id="saving"></p>
+      <div class="bar"><strong>Total</strong><strong id="total"></strong></div>
+      <form id="checkout">
+        <label
+          >Order type<select id="method">
+            <option>Pickup</option>
+            <option>Delivery</option>
+          </select></label
+        >
+        <label id="locationField" hidden
+          >Delivery address<input
+            id="address"
+            autocomplete="off"
+            placeholder="12 Sample Street"
+            minlength="5"
+            maxlength="160"
+            pattern=".*\S.*"
+          />Use a fictional address. Demo delivery is free.</label
+        >
+        <button>Review order →</button>
+      </form>
+    </dialog>
+    <dialog id="review" aria-labelledby="title">
+      <h2 id="title"></h2>
+      <p id="summary"></p>
+      <p>This simulation stays in your browser. No payment is required.</p>
+      <button id="confirm"></button> <button id="back">Back</button>
+    </dialog>
+    <dialog id="viewer" aria-label="Dish preview">
+      <div class="photo"></div>
+      <div class="bar">
+        <h3></h3>
+        <button aria-label="Close photo">×</button>
+      </div>
+    </dialog>
+    <div role="status" id="toast"></div>
+  </body>
+</html>
